@@ -1,0 +1,766 @@
+<html><head><title>Week 4 Day 7</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body class="pdf en-US" lang="en-US"><article id="2f4b9fe0-ebb1-80d8-b0d8-e5b3f79a0379" class="page sans"><header><div class="page-header-icon undefined"><img class="icon notion-static-icon" src="https://www.notion.so/icons/document_red.svg"/></div><h1 class="page-title" dir="auto">Week 4 Day 7</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_by"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/user-circle_gray.svg" style="width:14px;height:14px;display:block"/></span>Created by</th><td><span class="user"><span class="icon text-icon user-icon"><span class="user-icon-inner">P</span></span>Pranjal Bagade</span></td></tr><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created time</th><td><time>January 26, 2026 7:14 PM</time></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Category</th><td><span class="selected-value select-value-color-brown">partial done</span></td></tr><tr class="property-row property-row-last_edited_by"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/user-circle_gray.svg" style="width:14px;height:14px;display:block"/></span>Last edited by</th><td><span class="user"><span class="icon text-icon user-icon"><span class="user-icon-inner">P</span></span>Pranjal Bagade</span></td></tr><tr class="property-row property-row-last_edited_time"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Last updated time</th><td><time>February 27, 2026 11:05 PM</time></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="314b9fe0-ebb1-8062-8df7-f6bf9daf7a9e" class="">Project: Migrate MySQL to Aurora using AWS DMS</h1></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80ed-b550-e60bdc3f7c4d"/></div><div style="display:contents" dir="auto"><h1 id="314b9fe0-ebb1-809d-a800-e68b024e6209" class="">🎯 Objective</h1></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8060-843a-f8bd27897516" class="">Migrate data from:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="314b9fe0-ebb1-8076-91d9-df2a59c6e583" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">RDS MySQL (Source)</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80d6-aea9-f6e974d6ec7c" class="">to</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-804d-9309-efa25d036ee3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Aurora MySQL (Target)</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-808a-85ac-d738603e0c92" class="">using:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-80b2-9be9-cf7248eca2ca" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">AWS Database Migration Service (DMS)
+</code></pre></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-80ad-a788-f2d838b1cf7c" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/1634e130-be15-4bba-ae96-0bcb7d1dd1fe/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172412Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=c0f1e91acc4ed9683f2d0874a2ba4b2cee680d7b17bc4308661f516f1ffa08ac&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8066-9003-eb89a563a1a5" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-80c0-9d35-f5d0cbf8da24" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/4299bea5-7258-47c6-9d24-934cdd2cdc1e/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172412Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=9b004e59c43e70e7d04d2c41a397795772fc39909275d38b0ae3460e2b080260&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80ee-9785-c0cf4fbefb74" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-80a4-8d4b-f5cb3733eaa6" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/d06e1fc6-6ff4-4460-bb3e-4735a5fca762/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172412Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=f16fb39264bd045931041881033e51700df4c4773c5443500f86384d6970dd73&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-807a-979f-d8d3d4eb04a9" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-808e-b9eb-f4c53b37c0fe" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/842943ef-e134-44fb-acbd-6ba98719af5e/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172412Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=bded454eef26c4504970a50ae2a6c72415301952042530ba3448e6e32606ede7&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80b4-9b81-c80dbb398f21" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80b8-b1a3-faa4df012748"/></div><div style="display:contents" dir="auto"><h1 id="314b9fe0-ebb1-80fc-90b3-ec2cfda2b6d8" class="">🧱 Architecture Used</h1></div><div style="display:contents" dir="auto"><ol type="1" id="314b9fe0-ebb1-8001-81c5-c1440b6780d2" class="numbered-list" start="1"><li>RDS MySQL (Multi-AZ cluster) → Source</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="314b9fe0-ebb1-8099-8d97-c245b3445e26" class="numbered-list" start="2"><li>Aurora MySQL cluster → Target</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="314b9fe0-ebb1-808e-93d5-f9c2a0e32073" class="numbered-list" start="3"><li>DMS replication instance</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="314b9fe0-ebb1-80c8-90af-fb5e8d03a5b2" class="numbered-list" start="4"><li>DMS migration task</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="314b9fe0-ebb1-8043-823c-ea032194e4d2" class="numbered-list" start="5"><li>Query Editor for verification</li></ol></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80cc-b991-c8c9e21f42aa"/></div><div style="display:contents" dir="auto"><h1 id="314b9fe0-ebb1-80ba-8460-f8b6e42a4efb" class="">🪜 Step-by-Step What We Did</h1></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80af-92f0-e81ab69d9d95"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-8059-9579-d871532eea15" class="">✅ STEP 1: Created Source Database (RDS MySQL)</h2></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8082-be8f-e093d00cdef9" class="">You created:</p></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8029-856a-f7ffbb794401" class="bulleted-list"><li style="list-style-type:disc">Engine: MySQL 8.x</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-806b-b688-e6efbffe20c3" class="bulleted-list"><li style="list-style-type:disc">Multi-AZ cluster</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80ff-8f9d-fb638c5c4a67" class="bulleted-list"><li style="list-style-type:disc">1 Writer instance</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-807f-95f6-d5a71260c428" class="bulleted-list"><li style="list-style-type:disc">2 Reader instances</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80dd-9f82-d26fd31a45d3" class="bulleted-list"><li style="list-style-type:disc">DB name: demo</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80d1-8418-e7478ce20001" class="bulleted-list"><li style="list-style-type:disc">Username: admin</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-800c-9cdd-c53627dfb029" class="">Status became: 🟢 Available</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8046-8c6d-f64811808927" class="">✔ Source DB ready.</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-8091-a3d4-c5af3f78af06" class="image"><img style="width:709.984375px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/68aa3dfa-b766-4f7b-9293-1b5a36458182/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=5a1cdfd5a74763852763b184332a8a40511b7fb911ffa025b3e865964cb92906&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80c6-9456-e3a77cca146e" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-80e1-bb72-d4b229e73cfa" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/f71c27ed-6b84-468a-850f-16497e4d5ef7/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=c0568619dc673cf3f8158b94b94cab4ebf8bacf0e62553046137f48661f8e888&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8015-9496-f3763c0433cf" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-805a-bb72-ed4678dcc03f"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-800c-835f-c96f0df8d181" class="">✅ STEP 2: Created Target Database (Aurora MySQL)</h2></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8057-a4d0-dda520e6c406" class="">You created:</p></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-800c-9320-e9291ea045cf" class="bulleted-list"><li style="list-style-type:disc">Engine: Aurora MySQL</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-803b-8a9c-fb0c1cf188f0" class="bulleted-list"><li style="list-style-type:disc">Single writer</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8016-8cc8-ee600e7231a9" class="bulleted-list"><li style="list-style-type:disc">DB name: demo</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8006-9b09-ca18131877a4" class="bulleted-list"><li style="list-style-type:disc">Username: admin</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8045-8570-f8fa49099017" class="">Status became: 🟢 Available</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8059-b4be-e0f53f2c221c" class="">✔ Target DB ready.</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-806e-bd1d-eaf067d215e8" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/5acca71e-5849-4f60-be4b-de2f37017dcc/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=bbb4a8f2fe099e17029223f701455527a937b6e7694e323048c1218bb7a0bcc9&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80eb-89b5-c2ce80e36b24"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-806c-8caa-d238e3a8b11a" class="">✅ STEP 3: Created DMS Replication Instance</h2></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80b4-b322-d1bdb11e1396" class="bulleted-list"><li style="list-style-type:disc">Instance type selected</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80ac-8d7e-f83122b16c2d" class="bulleted-list"><li style="list-style-type:disc">Inside same VPC as databases</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80a6-a054-efcbfe397151" class="bulleted-list"><li style="list-style-type:disc">Status: Available</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80b8-9b7a-c13d9946e571" class="">✔ DMS engine ready.</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-8028-8c44-e26029c0e616" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/139d18aa-6cab-4e26-b63b-6a5042486e11/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=34351ea8beb4ac0ee539d1e6a715f9f34c00bb51c99efb2b097a0f3362885a7b&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80b0-b53b-fc8cb7c4eef4" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-8008-ac31-ecc06bf833fd" class="image"><img style="width:709.984375px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/caa3b809-cc0c-4c10-b37a-51a7e7056b5c/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=0d1b0350b831bae50e9fdd050016c257b405fd0c980318096083dee698b7a931&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8044-8e64-d864c47ba8dc" class="">
+</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-801a-8690-f1c63643ca17" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-807c-8a74-c25cc67a4103"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-80be-975d-d992d66fc56d" class="">✅ STEP 4: Created DMS Endpoints</h2></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8082-884d-c2cc851d6e2d" class="">Created:</p></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-805f-89f3-db64310c19d2" class="bulleted-list"><li style="list-style-type:disc">Source endpoint → mysql-source-db</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8091-af3b-d850787f2441" class="bulleted-list"><li style="list-style-type:disc">Target endpoint → aurora-mysql-cluster</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80d0-9d53-ef6ff272b397" class="">Test connection → Successful</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8008-9742-d231fb953312" class="">✔ Endpoints connected.</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8018-9d77-e85759c7f25e" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-807a-99bd-fa05ea1f75b0" class="image"><img style="width:709.984375px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/40417b5f-9a24-4e55-ab06-53d5b56acaa7/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=225428ea7e5215eae3f6fd2e90848876145361f95cdb8540539040a1c2e09fc2&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-808d-913d-e82a37d1d8fe" class="">
+</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8044-9d56-d227243df2b3" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80f9-8956-c2bee50a766b"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-806b-bf58-c4e81b03726b" class="">✅ STEP 5: Created DMS Migration Task</h2></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80ac-91bb-e6346bb279c6" class="bulleted-list"><li style="list-style-type:disc">Migration type: Full load</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80de-bba1-eef5cfc2ea67" class="bulleted-list"><li style="list-style-type:disc">Table mapping: Include all tables</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-800b-95ad-d06243283d3f" class="bulleted-list"><li style="list-style-type:disc">Task started</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8031-b46c-e52dc2fb0554" class="">Result:</p></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8069-867d-e9078d872bdc" class="bulleted-list"><li style="list-style-type:disc">Tables migrated</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80b9-b267-e779138b8af3" class="bulleted-list"><li style="list-style-type:disc">Some system tables failed (normal)</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80cb-a7c1-c83312b9959f" class="bulleted-list"><li style="list-style-type:disc">User tables migrated successfully</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8038-bb09-cd927b2a05e2" class="">✔ Migration completed.</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80da-8601-d7fe5a65d630" class="">
+</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-807b-9eaf-d488447bf337" class="">
+</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80ae-9586-dfd772d79cd6" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-801a-b312-fe759d38682a"/></div><div style="display:contents" dir="auto"><h1 id="314b9fe0-ebb1-8002-8448-ddabbdec2e08" class="">🧠 Errors We Faced (Very Important Learning)</h1></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80e9-b04f-ddb4d32f53b2"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-80ad-bf3e-d648ca85b824" class="">❌ Issue 1: CloudShell Cannot Connect</h2></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8015-9097-f84d63eff8db" class="">Error:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-8050-920c-dba5428f564e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Can&#x27;t connect to MySQL server</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-803f-880a-f71c94006b39" class="">Reason:</p></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-804f-baf8-d0881ec68c91" class="bulleted-list"><li style="list-style-type:disc">DB was private inside VPC</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-802a-8b79-c7a8179d3ab6" class="bulleted-list"><li style="list-style-type:disc">No public access</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-80e8-b457-c431c9883c20" class="bulleted-list"><li style="list-style-type:disc">Security group not open</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80d6-b438-d9e0304eca48" class="">Learning:</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80e7-8e91-c8f178d543da" class="">Network configuration matters in AWS.</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-805c-a3aa-c2fbf5efb0df" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-8040-8093-ee31707dc844" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/6afbf678-8894-42ce-845b-2825a8d86478/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=f9e3608c47090fd4a71be1f4ec2067060358a2a3366c37338fd910408ff57956&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80f2-bcb5-e9c760cb5b4e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-805e-9cac-cffe41d1318e" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80f7-9ec3-cf296b49ee48"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-80cf-84d9-c002376c7761" class="">❌ Issue 2: Query Editor Dropdown Not Showing Source DB</h2></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8002-9a04-d7654b66adf0" class="">Reason:</p></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8051-9c29-e091451c6887" class="bulleted-list"><li style="list-style-type:disc">Query Editor does NOT support Multi-AZ MySQL cluster</li></ul></div><div style="display:contents" dir="auto"><ul id="314b9fe0-ebb1-8045-9e71-d5a1431882d0" class="bulleted-list"><li style="list-style-type:disc">It only showed Aurora cluster</li></ul></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8053-9069-ed4d887668cc" class="">Learning:</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8003-a4fc-f570c1198ef0" class="">Not all RDS types appear in Query Editor.</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80a7-bdef-cb9f1980408c" class="">This was expected behavior.</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-80b9-b6a8-d8b7a200b5f3"/></div><div style="display:contents" dir="auto"><h2 id="314b9fe0-ebb1-8017-af07-d81ee622ce77" class="">✅ FINAL SUCCESS</h2></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80e2-bf46-f1b731b6236b" class="">You connected successfully to:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-8084-b56b-f2a658e728bc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">aurora-mysql-cluster</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8094-b08e-cfaa3472758e" class="">Green banner:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-80a5-ad90-f0a72e383e25" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Connected successfully
+</code></pre></div><div style="display:contents" dir="ltr"><figure id="314b9fe0-ebb1-801f-9630-d0dad2225a90" class="image"><img style="width:710px" src="https://prod-files-secure.s3.us-west-2.amazonaws.com/f77b9fe0-ebb1-8178-91bd-00034ca19425/4a0f1ff4-b62d-4a18-8c6c-bd7d992477c4/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Credential=ASIAZI2LB4663KWHX35E%2F20260521%2Fus-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20260521T172413Z&amp;X-Amz-Expires=21600&amp;X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEEaCXVzLXdlc3QtMiJHMEUCIQCruKktosLsEYk8nOZbpNCrlPgDIZuVh18PHmeI8%2FhRuAIgNMCj%2FjLhX3BEvCHhqT7KAA%2Bf5%2FpyHFV0aJTQIY7dS7gq%2FwMIChAAGgw2Mzc0MjMxODM4MDUiDGcBGuEtNX6UlhzVVyrcA3mCGf8BqhLkzOxVtTPQXScDxZgURurffn84Mm5nFAVl%2Bm01JhZ%2BcOqFSBZO8CTkqy4ecpvdFiDRsaj4qKuQE78EQBrTDKOB3TOkVSVca%2FMpKjaQM2T%2BKWk5EPKW93egBtOb76eYSBYEz9bMupCfHSTyA5rL1MMGCJJjLQQb%2Be7zp%2FT46XySiDDeYzWh4kxYJxFY2H87qG%2BqeBxBDfAAjXsPHripxl2OKwEVNO47PnIv2QWnB8V1Wnj4X3hVl%2BKntwV3kCtbX%2Fo2jPJLZeMmMJW%2FK%2BYjgHjhXCzJyocxnB5zts758%2BGoIbnxXm423FLvXwkhWlpgNoWIyUAC0EnK6tETrjRGXTriSKlBjzaBChxgJ9y7dTwxF2W0z%2FAix49CYjgXYLjGJ4fyARck9URDbrFOHdkvRSkr3JQcFiffSaW2YJ75F8%2BAkIDqXhVCKMKowXrRo%2F6Cf5lESt9UpIkbPYFrfZftXf%2BRB04nLr89fyndOKuYsGXtGewboj1vgxA3dInOWpXpLS8JUUzQBftbRMpUFoJnRt07%2BeVeaw9e6HQ%2FjAR4QXkaDclFw9CTPFqXJLDJG3WAprSJU1UNLV4QuJV%2BtIAgrxchQyofuT%2BlbYpEdPkFtIJU0ch0ZWbOMMz4vNAGOqUBz%2Bd9CgpxrcozA9d8SkWse0Fxwk5r6wk%2BwbOzuvDT9C8HMfVcOn%2FZeJGGIss0KiOSEMco%2BVjda65NAccBUP8ixgDrAOPMh2RdXTS3F7Edd%2BOzg5AJSVA5x9CwXzGuwTB8WW2Oge9LXbsxqxqAaM8Wu2KrgZHQYNxuhWZqaqT8AeTEOY5Dql2SzGMxDzhqt6T%2FVeHj92bILl3ngTCk8cE1wCVjztlX&amp;X-Amz-Signature=312aa90c5b0298ec495693bd08ed2e3dd7752066b594f1b36a5c2011f182fcbf&amp;X-Amz-SignedHeaders=host&amp;x-amz-checksum-mode=ENABLED&amp;x-id=GetObject"/></figure></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8015-b7de-fbf5255c544a" class="">This means:</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8019-a836-e22e3be4d9a3" class="">✔ Authentication correct</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80bd-991a-ffe66310eafd" class="">✔ Networking correct</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-805d-837f-e814a72f04b9" class="">✔ Aurora accessible</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8008-96b1-f1f9cb7cfc03" class="">✔ Migration target verified</p></div><div style="display:contents" dir="auto"><hr id="314b9fe0-ebb1-8046-b47b-e89aa388a2ee"/></div><div style="display:contents" dir="auto"><h1 id="314b9fe0-ebb1-8099-8ae2-efcc94eece35" class="">🔎 Final Verification Steps (What To Run Now)</h1></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-808b-8736-eca31c37f474" class="">Inside Query Editor:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-80f2-b334-eb92adcf5246" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SHOW DATABASES;</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8027-bed9-f307965173ac" class="">Then:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-807a-a380-f26c3810ff56" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">USE demo;
+SHOW TABLES;</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-80d3-9f2a-c329808aeb11" class="">Then:</p></div><div style="display:contents" dir="auto"><pre id="314b9fe0-ebb1-80c7-9419-e0e1b94d5567" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SELECT*FROM table_nameLIMIT5;</code></pre></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-809f-a2b9-f4af89fb5291" class="">
+</p></div><div style="display:contents" dir="auto"><p id="314b9fe0-ebb1-8016-99a8-ddfd7a000bea" class="">
+</p></div></div></article></body></html>

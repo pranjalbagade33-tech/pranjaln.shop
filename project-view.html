@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project Documents Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .doc-card { cursor: pointer; }
+    .viewer-iframe { width:100%; height:80vh; border:0; }
+  </style>
+</head>
+<body class="bg-dark-800 text-gray-200">
+  <header class="py-6 border-b border-white/5">
+    <div class="container mx-auto max-w-5xl px-4 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-bold">Pranjal Bagade — Projects</a>
+      <a href="projects.html" class="text-sm text-gray-400 hover:text-white">Back to Projects</a>
+    </div>
+  </header>
+
+  <main class="container mx-auto max-w-5xl px-4 py-10">
+    <h1 id="page-title" class="text-3xl font-bold mb-4">Project Documents</h1>
+    <p id="page-sub" class="text-gray-400 mb-6">Browse uploaded documents. Click a card to open it in a reading view.</p>
+
+    <div class="mb-6">
+      <input id="search" type="search" placeholder="Filter documents..." class="w-full bg-white/3 border border-white/5 rounded-lg px-4 py-2 text-gray-200" />
+    </div>
+
+    <div id="docs-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <!-- modal viewer -->
+  <div id="viewer" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-6">
+    <div class="bg-dark-900 rounded-xl overflow-hidden w-full max-w-4xl">
+      <div class="flex items-center justify-between p-4 border-b border-white/5">
+        <div id="viewer-title" class="font-semibold">Document</div>
+        <div class="flex items-center gap-2">
+          <a id="viewer-download" class="text-sm text-gray-300 hover:text-white" target="_blank">Download</a>
+          <button id="viewer-close" class="bg-white/5 text-white px-3 py-1 rounded">Close</button>
+        </div>
+      </div>
+      <iframe id="viewer-iframe" class="viewer-iframe" src=""></iframe>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // List of docs in the projects/ folder (generated from workspace)
+    const docs = [
+      "database-week4-day3.pdf",
+      "database-week4-day5.pdf",
+      "database-week4-day6.pdf",
+      "database-week4-dY1.pdf",
+      "database-week4-dY2.pdf",
+      "database-week4-dY4.pdf",
+      "database-week4-dY7.pdf",
+      "iac-week-6-day1.pdf",
+      "iac-week-6-day2.pdf",
+      "iac-week-6-day3.pdf",
+      "iac-week-6-day5.zip",
+      "iac-week-6-day6.pdf",
+      "iac-week-6-day7.pdf",
+      "iac-week-6-day8.pdf",
+      "iac-week-6-day9.pdf",
+      "monitor-week4-day2.pdf",
+      "monitor-week4-day3.pdf",
+      "monitor-week4-day4.pdf",
+      "monitor-week4-day5.pdf",
+      "monitor-week4-day6.pdf",
+      "monitor-week4-day7.pdf",
+      "monitor-week5-day1.pdf",
+      "network-week3-day1.pdf",
+      "network-week3-day2.pdf",
+      "network-week3-day3.pdf",
+      "network-week3-day4.pdf",
+      "network-week3-day5.pdf",
+      "network-week3-day6.pdf",
+      "network-week3-day7.pdf",
+      "security-week2-day1.pdf",
+      "security-week2-day2.pdf",
+      "security-week2-day3.pdf",
+      "security-week2-day4.pdf",
+      "security-week2-day5.pdf",
+      "security-week2-day6.pdf",
+      "security-week2-day7.pdf",
+      "security-week2-day8.pdf",
+      "web-week-day1.pdf",
+      "web-week-day2.pdf",
+      "web-week-day3.pdf",
+      "web-week-day4.pdf",
+      "web-week-day5.pdf",
+      "web-week-day6.pdf",
+      "web-week-day7.pdf"
+    ];
+
+    const docsGrid = document.getElementById('docs-grid');
+    const searchInput = document.getElementById('search');
+    const viewer = document.getElementById('viewer');
+    const viewerIframe = document.getElementById('viewer-iframe');
+    const viewerTitle = document.getElementById('viewer-title');
+    const viewerDownload = document.getElementById('viewer-download');
+    const viewerClose = document.getElementById('viewer-close');
+
+    function render(list) {
+      docsGrid.innerHTML = '';
+      if (!list.length) {
+        docsGrid.innerHTML = '<p class="text-gray-400">No documents found.</p>';
+        return;
+      }
+      list.forEach(name => {
+        const card = document.createElement('div');
+        card.className = 'doc-card bg-dark-900 border border-white/5 rounded-xl p-4 flex flex-col gap-3 hover:shadow-xl transition';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-brand-blue/10 rounded-lg flex items-center justify-center text-brand-blue border border-brand-blue/20"><i class="fas fa-file-pdf text-xl"></i></div>
+              <div>
+                <div class="font-semibold">${name}</div>
+                <div class="text-xs text-gray-400 mt-1">projects/${name}</div>
+              </div>
+            </div>
+            <div class="text-sm text-gray-300">PDF</div>
+          </div>`;
+        card.addEventListener('click', () => openViewer(name));
+        docsGrid.appendChild(card);
+      });
+    }
+
+    function openViewer(name) {
+      const url = `projects/${encodeURIComponent(name)}`;
+      viewerIframe.src = url;
+      viewerTitle.textContent = name;
+      viewerDownload.href = url;
+      viewerDownload.setAttribute('download', name);
+      viewer.classList.remove('hidden');
+      viewer.classList.add('flex');
+      // lock scroll
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeViewer() {
+      viewer.classList.remove('flex');
+      viewer.classList.add('hidden');
+      viewerIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    viewerClose.addEventListener('click', closeViewer);
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+
+    // search
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = docs.filter(d => d.toLowerCase().includes(q));
+      render(filtered);
+    });
+
+    // parse project or category param to pre-filter
+    const params = new URLSearchParams(location.search);
+    const project = params.get('project');
+    const category = params.get('category');
+    let initialList = docs.slice();
+
+    const projectMapping = {
+      mysql: ['database'],
+      dynamodb: ['database','dynamo','web'],
+      redshift: ['redshift','database']
+    };
+
+    const categoryMapping = {
+      'web-hosting': ['web','web-week','hosting'],
+      'security-iam': ['security','iam'],
+      'networking': ['network','network-week','vpc','transit'],
+      'database-storage': ['database','redshift','dynamo','s3'],
+      'monitoring': ['monitor','cloudwatch','monitor-week'],
+      'iac': ['iac','terraform','cdk','cloudformation']
+    };
+
+    if (project) {
+      const key = project.toLowerCase();
+      const keywords = projectMapping[key] || [key];
+      const filtered = docs.filter(d => keywords.some(k => d.toLowerCase().includes(k)));
+      if (filtered.length) initialList = filtered;
+      document.getElementById('page-title').textContent += ` — ${project}`;
+      document.getElementById('page-sub').textContent = `Showing ${initialList.length} documents related to "${project}". Use search to narrow.`;
+    } else if (category) {
+      const key = category.toLowerCase();
+      const keywords = categoryMapping[key] || [key];
+      const filtered = docs.filter(d => keywords.some(k => d.toLowerCase().includes(k)));
+      if (filtered.length) initialList = filtered;
+      document.getElementById('page-title').textContent += ` — ${category}`;
+      document.getElementById('page-sub').textContent = `Showing ${initialList.length} documents for category "${category}". Use search to narrow.`;
+    }
+
+    render(initialList);
+  </script>
+</body>
+</html>

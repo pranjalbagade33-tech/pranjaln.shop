@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Projects | Pranjal Bagade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>body{font-family:Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}</style>
+  </head>
+  <body class="bg-dark-800 text-gray-200">
+
+    <header class="py-6 border-b border-white/5">
+      <div class="container mx-auto max-w-6xl px-4 flex items-center justify-between">
+        <a href="index.html" class="text-xl font-bold">Pranjal Bagade</a>
+        <a href="index.html" class="text-sm text-gray-400 hover:text-white">Home</a>
+      </div>
+    </header>
+
+    <main class="container mx-auto max-w-6xl px-4 py-12">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold">Cloud Projects Directory</h1>
+        <p class="text-gray-400 mt-2">Choose a category to view relevant projects or click "Explore" on a project to view uploaded documents.</p>
+      </div>
+
+      <!-- Category tiles -->
+      <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-6 mb-8" data-aos="fade-up">
+        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="web">
+          <i class="fas fa-globe text-2xl text-brand-blue"></i>
+          <div class="text-sm font-semibold">Web Hosting</div>
+        </button>
+        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="security iam">
+          <i class="fas fa-shield-alt text-2xl text-brand-purple"></i>
+          <div class="text-sm font-semibold">Security & IAM</div>
+        </button>
+        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="network">
+          <i class="fas fa-network-wired text-2xl text-brand-cyan"></i>
+          <div class="text-sm font-semibold">Networking & Connectivity</div>
+        </button>
+        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="database storage">
+          <i class="fas fa-database text-2xl text-brand-blue"></i>
+          <div class="text-sm font-semibold">Database & Storage</div>
+        </button>
+        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="monitor">
+          <i class="fas fa-chart-line text-2xl text-brand-yellow"></i>
+          <div class="text-sm font-semibold">Monitoring & Logging</div>
+        </button>
+        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="iac">
+          <i class="fas fa-code-branch text-2xl text-brand-cyan"></i>
+          <div class="text-sm font-semibold">IaC & Automation</div>
+        </button>
+      </div>
+
+      <!-- Featured / project grid -->
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="project-grid">
+
+        <div class="proj-card glass flex flex-col rounded-2xl overflow-hidden" data-category="web hosting" data-aos="fade-up">
+          <div class="p-6 bg-gradient-to-br from-brand-blue/20 to-transparent border-b border-white/5">
+            <h3 class="text-xl font-bold text-gray-200 mb-2">Static Site Web Hosting</h3>
+            <p class="text-gray-400 text-sm">S3 + CloudFront hosting for static websites with HTTPS and custom domain.</p>
+          </div>
+          <div class="p-6 flex-1">
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tools Used</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">S3</span>
+              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">CloudFront</span>
+            </div>
+          </div>
+          <div class="p-6 border-t border-white/5 bg-white/[0.02]">
+            <a href="project-view.html?category=web-hosting" class="block w-full text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold">Explore Documents <i class="fas fa-arrow-right ml-2"></i></a>
+          </div>
+        </div>
+
+        <div class="proj-card glass flex flex-col rounded-2xl overflow-hidden" data-category="security iam" data-aos="fade-up">
+          <div class="p-6 bg-gradient-to-br from-brand-purple/20 to-transparent border-b border-white/5">
+            <h3 class="text-xl font-bold text-gray-200 mb-2">Security & IAM Management</h3>
+            <p class="text-gray-400 text-sm">Role-based access, least privilege policies, and auditing setup.</p>
+          </div>
+          <div class="p-6 flex-1">
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tools Used</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">IAM</span>
+              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">KMS</span>
+            </div>
+          </div>
+          <div class="p-6 border-t border-white/5 bg-white/[0.02]">
+            <a href="project-view.html?category=security-iam" class="block w-full text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold">Explore Documents <i class="fas fa-arrow-right ml-2"></i></a>
+          </div>
+        </div>
+
+        <div class="proj-card glass flex flex-col rounded-2xl overflow-hidden" data-category="networking" data-aos="fade-up">
+          <div class="p-6 bg-gradient-to-br from-brand-cyan/20 to-transparent border-b border-white/5">
+            <h3 class="text-xl font-bold text-gray-200 mb-2">Networking & Connectivity</h3>
+            <p class="text-gray-400 text-sm">VPC design, peering, Transit Gateway examples and connectivity patterns.</p>
+          </div>
+          <div class="p-6 flex-1">
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tools Used</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">VPC</span>
+              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">Transit Gateway</span>
+            </div>
+          </div>
+          <div class="p-6 border-t border-white/5 bg-white/[0.02]">
+            <a href="project-view.html?category=networking" class="block w-full text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold">Explore Documents <i class="fas fa-arrow-right ml-2"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+
+      // in-page category filtering (click a tile to highlight and filter grid)
+      const tiles = document.querySelectorAll('.category-tile');
+      const cards = document.querySelectorAll('.proj-card');
+
+      tiles.forEach(t => t.addEventListener('click', (e) => {
+        const cat = t.getAttribute('data-category').toLowerCase();
+        // visual
+        tiles.forEach(x => x.classList.remove('ring','ring-2','ring-brand-blue'));
+        t.classList.add('ring','ring-2','ring-brand-blue');
+        // filter
+        cards.forEach(card => {
+          const data = card.getAttribute('data-category') || '';
+          if (data.toLowerCase().includes(cat.split(' ')[0])) {
+            card.classList.remove('hidden','opacity-30');
+            card.classList.add('block');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }));
+    </script>
+  </body>
+</html>
