@@ -1,143 +1,375 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Projects | Pranjal Bagade</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
-    <style>body{font-family:Outfit,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}</style>
-  </head>
-  <body class="bg-dark-800 text-gray-200">
 
-    <header class="py-6 border-b border-white/5">
-      <div class="container mx-auto max-w-6xl px-4 flex items-center justify-between">
-        <a href="index.html" class="text-xl font-bold">Pranjal Bagade</a>
-        <a href="index.html" class="text-sm text-gray-400 hover:text-white">Home</a>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <main class="container mx-auto max-w-6xl px-4 py-12">
-      <div class="mb-8">
-        <h1 class="text-3xl font-bold">Cloud Projects Directory</h1>
-        <p class="text-gray-400 mt-2">Choose a category to view relevant projects or click "Explore" on a project to view uploaded documents.</p>
-      </div>
+  <title>Projects | Pranjal Bagade</title>
 
-      <!-- Category tiles -->
-      <div class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-6 mb-8" data-aos="fade-up">
-        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="web">
-          <i class="fas fa-globe text-2xl text-brand-blue"></i>
-          <div class="text-sm font-semibold">Web Hosting</div>
-        </button>
-        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="security iam">
-          <i class="fas fa-shield-alt text-2xl text-brand-purple"></i>
-          <div class="text-sm font-semibold">Security & IAM</div>
-        </button>
-        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="network">
-          <i class="fas fa-network-wired text-2xl text-brand-cyan"></i>
-          <div class="text-sm font-semibold">Networking & Connectivity</div>
-        </button>
-        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="database storage">
-          <i class="fas fa-database text-2xl text-brand-blue"></i>
-          <div class="text-sm font-semibold">Database & Storage</div>
-        </button>
-        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="monitor">
-          <i class="fas fa-chart-line text-2xl text-brand-yellow"></i>
-          <div class="text-sm font-semibold">Monitoring & Logging</div>
-        </button>
-        <button class="category-tile flex flex-col items-center gap-3 p-4 rounded-lg bg-dark-900 border border-white/5 text-center hover:shadow-lg" data-category="iac">
-          <i class="fas fa-code-branch text-2xl text-brand-cyan"></i>
-          <div class="text-sm font-semibold">IaC & Automation</div>
-        </button>
-      </div>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-      <!-- Featured / project grid -->
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="project-grid">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        <div class="proj-card glass flex flex-col rounded-2xl overflow-hidden" data-category="web hosting" data-aos="fade-up">
-          <div class="p-6 bg-gradient-to-br from-brand-blue/20 to-transparent border-b border-white/5">
-            <h3 class="text-xl font-bold text-gray-200 mb-2">Static Site Web Hosting</h3>
-            <p class="text-gray-400 text-sm">S3 + CloudFront hosting for static websites with HTTPS and custom domain.</p>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Outfit, sans-serif;
+      background: #020617;
+      color: white;
+    }
+
+    .proj-card {
+      transition: 0.3s ease;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="border-b border-white/10">
+
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+      <a href="index.html"
+        class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
+        Pranjal Bagade
+      </a>
+
+
+      <nav class="flex gap-8 text-sm text-gray-300">
+
+        <a href="index.html" class="hover:text-white transition">
+          Home
+        </a>
+
+        <a href="about.html" class="hover:text-white transition">
+          About
+        </a>
+
+        <a href="experience.html" class="hover:text-white transition">
+          Experience
+        </a>
+
+        <a href="projects.html" class="text-white font-semibold">
+          Projects
+        </a>
+
+        <a href="resume.html" class="hover:text-white transition">
+          Resume
+        </a>
+
+        <a href="certificates.html" class="hover:text-white transition">
+          Certificates
+        </a>
+
+        <a href="contact.html" class="hover:text-white transition">
+          Contact
+        </a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-6 py-16">
+
+    <!-- Heading -->
+    <div class="mb-14 text-center">
+
+      <h1 class="text-5xl font-bold mb-5">
+        Cloud Projects
+      </h1>
+
+      <p class="text-gray-400 max-w-2xl mx-auto leading-8">
+        A collection of AWS cloud projects focused on architecture,
+        security, networking, automation, and monitoring.
+      </p>
+
+    </div>
+
+    <!-- Project Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div
+        class="proj-card bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">
+
+        <div class="p-7">
+
+          <span class="text-blue-400 text-xs tracking-[4px] uppercase font-semibold">
+            AWS PROJECT
+          </span>
+
+          <h2 class="text-3xl font-bold mt-4 mb-4">
+            Static Site Web Hosting
+          </h2>
+
+          <p class="text-gray-400 leading-7 mb-7">
+            Deploy static websites using Amazon S3 and CloudFront
+            with HTTPS support and custom domain integration.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              S3
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              CloudFront
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              Route53
+            </span>
+
           </div>
-          <div class="p-6 flex-1">
-            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tools Used</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">S3</span>
-              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">CloudFront</span>
-            </div>
-          </div>
-          <div class="p-6 border-t border-white/5 bg-white/[0.02]">
-            <a href="project-view.html?category=web-hosting" class="block w-full text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold">Explore Documents <i class="fas fa-arrow-right ml-2"></i></a>
-          </div>
+
+          <a href="project-view.html?category=web-hosting"
+            class="block text-center bg-blue-500 hover:bg-blue-600 transition py-3 rounded-xl font-semibold">
+            Explore Project
+          </a>
+
         </div>
-
-        <div class="proj-card glass flex flex-col rounded-2xl overflow-hidden" data-category="security iam" data-aos="fade-up">
-          <div class="p-6 bg-gradient-to-br from-brand-purple/20 to-transparent border-b border-white/5">
-            <h3 class="text-xl font-bold text-gray-200 mb-2">Security & IAM Management</h3>
-            <p class="text-gray-400 text-sm">Role-based access, least privilege policies, and auditing setup.</p>
-          </div>
-          <div class="p-6 flex-1">
-            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tools Used</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">IAM</span>
-              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">KMS</span>
-            </div>
-          </div>
-          <div class="p-6 border-t border-white/5 bg-white/[0.02]">
-            <a href="project-view.html?category=security-iam" class="block w-full text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold">Explore Documents <i class="fas fa-arrow-right ml-2"></i></a>
-          </div>
-        </div>
-
-        <div class="proj-card glass flex flex-col rounded-2xl overflow-hidden" data-category="networking" data-aos="fade-up">
-          <div class="p-6 bg-gradient-to-br from-brand-cyan/20 to-transparent border-b border-white/5">
-            <h3 class="text-xl font-bold text-gray-200 mb-2">Networking & Connectivity</h3>
-            <p class="text-gray-400 text-sm">VPC design, peering, Transit Gateway examples and connectivity patterns.</p>
-          </div>
-          <div class="p-6 flex-1">
-            <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tools Used</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">VPC</span>
-              <span class="bg-dark-900 border border-white/10 text-xs px-2 py-1 rounded-md text-gray-300">Transit Gateway</span>
-            </div>
-          </div>
-          <div class="p-6 border-t border-white/5 bg-white/[0.02]">
-            <a href="project-view.html?category=networking" class="block w-full text-center py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold">Explore Documents <i class="fas fa-arrow-right ml-2"></i></a>
-          </div>
-        </div>
-
       </div>
 
-    </main>
+      <!-- Card 2 -->
+      <div
+        class="proj-card bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init();
+        <div class="p-7">
 
-      // in-page category filtering (click a tile to highlight and filter grid)
-      const tiles = document.querySelectorAll('.category-tile');
-      const cards = document.querySelectorAll('.proj-card');
+          <span class="text-purple-400 text-xs tracking-[4px] uppercase font-semibold">
+            SECURITY
+          </span>
 
-      tiles.forEach(t => t.addEventListener('click', (e) => {
-        const cat = t.getAttribute('data-category').toLowerCase();
-        // visual
-        tiles.forEach(x => x.classList.remove('ring','ring-2','ring-brand-blue'));
-        t.classList.add('ring','ring-2','ring-brand-blue');
-        // filter
-        cards.forEach(card => {
-          const data = card.getAttribute('data-category') || '';
-          if (data.toLowerCase().includes(cat.split(' ')[0])) {
-            card.classList.remove('hidden','opacity-30');
-            card.classList.add('block');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      }));
-    </script>
-  </body>
+          <h2 class="text-3xl font-bold mt-4 mb-4">
+            Security & IAM
+          </h2>
+
+          <p class="text-gray-400 leading-7 mb-7">
+            Configure IAM users, groups, least privilege policies,
+            MFA authentication, and secure AWS environments.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              IAM
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              KMS
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              MFA
+            </span>
+
+          </div>
+
+          <a href="project-view.html?category=security-iam"
+            class="block text-center bg-purple-500 hover:bg-purple-600 transition py-3 rounded-xl font-semibold">
+            Explore Project
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div
+        class="proj-card bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">
+
+        <div class="p-7">
+
+          <span class="text-cyan-400 text-xs tracking-[4px] uppercase font-semibold">
+            NETWORKING
+          </span>
+
+          <h2 class="text-3xl font-bold mt-4 mb-4">
+            Networking & Connectivity
+          </h2>
+
+          <p class="text-gray-400 leading-7 mb-7">
+            Build scalable VPC architectures with gateways,
+            route tables, subnets, and secure connectivity.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              VPC
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              Transit Gateway
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              NAT Gateway
+            </span>
+
+          </div>
+
+          <a href="project-view.html?category=networking"
+            class="block text-center bg-cyan-500 hover:bg-cyan-600 transition py-3 rounded-xl font-semibold">
+            Explore Project
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div
+        class="proj-card bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">
+
+        <div class="p-7">
+
+          <span class="text-green-400 text-xs tracking-[4px] uppercase font-semibold">
+            DATABASE
+          </span>
+
+          <h2 class="text-3xl font-bold mt-4 mb-4">
+            Database & Storage
+          </h2>
+
+          <p class="text-gray-400 leading-7 mb-7">
+            Manage scalable cloud databases and storage systems
+            with backup, monitoring, and recovery solutions.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              RDS
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              DynamoDB
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              S3
+            </span>
+
+          </div>
+
+          <a href="project-view.html?category=database-storage"
+            class="block text-center bg-green-500 hover:bg-green-600 transition py-3 rounded-xl font-semibold">
+            Explore Project
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div
+        class="proj-card bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">
+
+        <div class="p-7">
+
+          <span class="text-yellow-400 text-xs tracking-[4px] uppercase font-semibold">
+            MONITORING
+          </span>
+
+          <h2 class="text-3xl font-bold mt-4 mb-4">
+            Monitoring & Logging
+          </h2>
+
+          <p class="text-gray-400 leading-7 mb-7">
+            Implement observability dashboards, alerts,
+            centralized logging, and performance monitoring.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              CloudWatch
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              SNS
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              Logs
+            </span>
+
+          </div>
+
+          <a href="project-view.html?category=monitoring"
+            class="block text-center bg-yellow-500 hover:bg-yellow-600 transition py-3 rounded-xl font-semibold">
+            Explore Project
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div
+        class="proj-card bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl">
+
+        <div class="p-7">
+
+          <span class="text-pink-400 text-xs tracking-[4px] uppercase font-semibold">
+            AUTOMATION
+          </span>
+
+          <h2 class="text-3xl font-bold mt-4 mb-4">
+            IaC & Automation
+          </h2>
+
+          <p class="text-gray-400 leading-7 mb-7">
+            Automate infrastructure provisioning and deployment
+            workflows using Infrastructure as Code tools.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-8">
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              Terraform
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              CloudFormation
+            </span>
+
+            <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm">
+              CI/CD
+            </span>
+
+          </div>
+
+          <a href="project-view.html?category=iac"
+            class="block text-center bg-pink-500 hover:bg-pink-600 transition py-3 rounded-xl font-semibold">
+            Explore Project
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+
 </html>

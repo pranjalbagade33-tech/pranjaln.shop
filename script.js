@@ -121,3 +121,96 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// Fun Activity: random tips (used in footer widget)
+(() => {
+    const tips = [
+        'Write a tiny util function and add tests for it.',
+        'Spend 10 minutes improving a README file.',
+        'Try solving one coding kata in 15 minutes.',
+        'Refactor a small component to be more readable.',
+        'Add a new keyboard shortcut to your editor configuration.'
+    ];
+    const btn = document.getElementById('fun-activity-btn');
+    const out = document.getElementById('fun-activity-output');
+    if (!btn || !out) return;
+    btn.addEventListener('click', () => {
+        const tip = tips[Math.floor(Math.random() * tips.length)];
+        out.textContent = tip;
+        btn.classList.add('scale-95');
+        setTimeout(() => btn.classList.remove('scale-95'), 150);
+    });
+})();
+
+const toastContainer = (() => {
+    const container = document.createElement('div');
+    container.id = 'toast-container';
+    container.className = 'fixed bottom-6 right-6 z-50 flex flex-col gap-3 items-end';
+    document.body.appendChild(container);
+    return container;
+})();
+
+function showToast(message, type = 'success') {
+    if (!toastContainer) return;
+    const toast = document.createElement('div');
+    const background = type === 'success' ? 'bg-emerald-500/95' : 'bg-rose-500/95';
+    toast.className = `max-w-sm rounded-3xl px-5 py-4 text-sm text-white shadow-2xl shadow-black/30 ${background} border border-white/10 opacity-0 transform transition-all duration-300`;
+    toast.textContent = message;
+    toastContainer.appendChild(toast);
+    requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0');
+        toast.classList.add('translate-y-0');
+    });
+    setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
+}
+
+// Static contact form handler (posts to Django API)
+(() => {
+    const form = document.getElementById('static-contact-form');
+    if (!form) return;
+    const statusEl = document.getElementById('static-contact-status');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        if (!name || !email || !message) {
+            showToast('Please fill in all fields.', 'error');
+            if (statusEl) {
+                statusEl.textContent = 'Please fill all fields.';
+                statusEl.classList.remove('hidden');
+            }
+            return;
+        }
+        if (statusEl) {
+            statusEl.textContent = 'Sending...';
+            statusEl.classList.remove('hidden');
+        }
+        try {
+            const origin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : null;
+            const apiBase = window.API_BASE || origin || 'http://127.0.0.1:8000';
+            const res = await fetch(new URL('/api/contact/', apiBase).toString(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, message })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || 'Network error');
+            showToast(data.message || 'Message sent successfully!', 'success');
+            form.reset();
+            if (statusEl) {
+                statusEl.textContent = data.message || 'Message sent successfully.';
+                statusEl.classList.remove('hidden');
+            }
+        } catch (err) {
+            showToast('Unable to send message. Try again later.', 'error');
+            if (statusEl) {
+                statusEl.textContent = 'Unable to send message. Try again later.';
+                statusEl.classList.remove('hidden');
+            }
+        }
+    });
+})();
